@@ -288,14 +288,21 @@ double calcValue(double x) {
 }
 
 int main(void) {
-    // Включаем кодировку UTF-8 для корректного вывода кириллицы в консоли Windows
+    // Включаем кодировку UTF-8 для корректного вывода и ввода кириллицы в консоли Windows
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
 
-    // Приклад перевірки функції на різних значеннях x
-    printf("x = 15.0 -> %.5f\n", calcValue(15.0));   // спрацює перша гілка: 17.00000
-    printf("x = -25.0 -> %.5f\n", calcValue(-25.0)); // спрацює друга гілка: 25.00000
-    printf("x = 2.0 -> %.5f\n", calcValue(2.0));     // спрацює третя гілка: 3.14159
+    double x;
+
+    // Зчитуємо значення x з консолі
+    printf("Введіть значення x: ");
+    if (scanf("%lf", &x) != 1) {
+        printf("Помилка вводу даних!\n");
+        return 1;
+    }
+
+    // Виводимо результат обчислення функції
+    printf("Результат для x = %.2lf: %.5f\n", x, calcValue(x));
 
     return 0;
 }
@@ -303,6 +310,10 @@ int main(void) {
 
 
 ```
+<img width="593" height="229" alt="image" src="https://github.com/user-attachments/assets/23eb1f56-8d54-4712-89cb-42b5b799a229" />
+<img width="564" height="215" alt="image" src="https://github.com/user-attachments/assets/f08ffafa-4a04-4bc8-a589-8ebf9114bd56" />
+<img width="532" height="233" alt="image" src="https://github.com/user-attachments/assets/83265fb0-5cf4-4b5b-90de-e8e9f558b2b8" />
+
 
 
 
